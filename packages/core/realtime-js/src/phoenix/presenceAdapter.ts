@@ -94,12 +94,14 @@ export default class PresenceAdapter {
 
 function transformState(presences: PresenceState) {
   return presences.metas.map((presence) => {
-    presence['presence_ref'] = presence['phx_ref']
+    const clone = { ...presence }
 
-    delete presence['phx_ref']
-    delete presence['phx_ref_prev']
+    clone['presence_ref'] = clone['phx_ref']
 
-    return presence
+    delete clone['phx_ref']
+    delete clone['phx_ref_prev']
+
+    return clone
   }) as RealtimePresenceType[]
 }
 
